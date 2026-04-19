@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Registration | Project Nexus</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <h2>Event Registration</h2>
+    <p class="subtitle">Join the ultimate tech showdown. Select up to 3 events.</p>
+
+    <!-- The form points to our express route -->
+    <form action="/register" method="POST" id="regForm">
+
+      <div class="form-group">
+        <label for="regno">Register Number</label>
+        <input type="text" id="regno" name="regno" placeholder="e.g., 23CS101" required autocomplete="off">
+      </div>
+
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" placeholder="John Doe" required autocomplete="off">
+      </div>
+
+      <div class="form-group">
+        <label>Select Events (Max 3)</label>
+        <div class="checkbox-group">
+          <label class="checkbox-label">
+            <input type="checkbox" name="events" value="Coding Challenge">
+            Coding Challenge
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" name="events" value="Debugging Contest">
+            Debugging Contest
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" name="events" value="Web Design">
+            Web Design
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" name="events" value="Quiz Competition">
+            Quiz Competition
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" name="events" value="Paper Presentation">
+            Paper Presentation
+          </label>
+        </div>
+      </div>
+
+      <button type="submit" class="btn">Complete Registration</button>
+      
+      <div class="links">
+        <a href="/admin.html">Go to Admin Portal &rarr;</a>
+      </div>
+
+    </form>
+  </div>
+
+  <script>
+    // Client-side validation: Max 3 events
+    document.getElementById('regForm').addEventListener('submit', function(e) {
+      const checkboxes = document.querySelectorAll('input[name="events"]:checked');
+      if (checkboxes.length === 0) {
+        e.preventDefault();
+        alert('Please select at least one event.');
+      } else if (checkboxes.length > 3) {
+        e.preventDefault();
+        alert('Error: You can select a maximum of 3 events.');
+      }
+    });
+
+    // Dynamic UI logic to disable checkboxes after 3 are selected
+    const checkboxes = document.querySelectorAll('input[name="events"]');
+    checkboxes.forEach(box => {
+      box.addEventListener('change', () => {
+        const checkedCount = document.querySelectorAll('input[name="events"]:checked').length;
+        checkboxes.forEach(b => {
+          if (!b.checked) {
+            b.disabled = (checkedCount >= 3);
+          }
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>

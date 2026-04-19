@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Portal | Project Nexus</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <h2>Admin Dashboard</h2>
+    <p class="subtitle">Search and manage platform registrations</p>
+
+    <!-- Points to /search which returns HTML with style -->
+    <form action="/search" method="GET">
+
+      <div class="form-group">
+        <label for="regno">Participant Register Number</label>
+        <input type="text" id="regno" name="regno" placeholder="Enter Registration No." required autocomplete="off">
+      </div>
+
+      <button type="submit" class="btn">Search Database</button>
+      
+      <div class="links">
+        <a href="/registration.html">&larr; Back to Registration</a>
+      </div>
+
+    </form>
+  </div>
+
+</body>
+</html>
